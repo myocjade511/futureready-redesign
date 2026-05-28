@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FutureReady — Turn Market Signals Into Clear Decisions</title>
+  <meta name="description" content="FutureReady helps leadership teams turn weak market signals into clear decisions and align execution before uncertainty becomes costly. 30-day strategic advisory.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: #f8f9fc;
+      color: #1a1a2e;
+      font-family: 'Inter', -apple-system, sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(248,249,252,0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 18px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 22px;
+      background: linear-gradient(135deg, #1a1a2e, #4a4a6a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #555;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #1a1a2e; }
+    .nav-cta {
+      background: #1a1a2e;
+      color: #fff !important;
+      padding: 10px 22px;
+      border-radius: 6px;
+      font-weight: 600;
+      transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: #333366 !important; }
+
+    /* HERO */
+    .hero {
+      padding: 140px 28px 80px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    @media (max-width: 768px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+      .hero { padding: 100px 20px 50px; }
+    }
+    .hero-badge {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: #555;
+      background: rgba(26,26,46,0.04);
+      padding: 6px 14px;
+      border-radius: 20px;
+      margin-bottom: 24px;
+    }
+    h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 52px;
+      font-weight: 700;
+      line-height: 1.08;
+      margin-bottom: 20px;
+      letter-spacing: -0.02em;
+    }
+    @media (max-width: 600px) { h1 { font-size: 34px; } }
+    .hero-sub {
+      font-size: 18px;
+      color: #666;
+      line-height: 1.6;
+      max-width: 500px;
+      margin-bottom: 32px;
+    }
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #1a1a2e;
+      color: #fff;
+      text-decoration: none;
+      padding: 14px 30px;
+      font-size: 15px;
+      font-weight: 600;
+      border-radius: 8px;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .hero-cta:hover {
+      background: #333366;
+      transform: translateY(-1px);
+    }
+    .hero-secondary {
+      display: inline-block;
+      margin-left: 16px;
+      color: #555;
+      font-size: 14px;
+      text-decoration: none;
+      border-bottom: 1px solid #ccc;
+      padding-bottom: 2px;
+    }
+    .hero-secondary:hover { color: #1a1a2e; }
+
+    /* PAIN STACK */
+    .pain-stack {
+      background: #fff;
+      border-radius: 16px;
+      padding: 40px;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.04);
+    }
+    .pain-stack h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+    .pain-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      margin-bottom: 18px;
+    }
+    .pain-icon {
+      width: 36px;
+      height: 36px;
+      min-width: 36px;
+      border-radius: 10px;
+      background: #f0f0f8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+    .pain-text {
+      font-size: 15px;
+      color: #444;
+    }
+    .pain-text strong { color: #1a1a2e; }
+    .pain-punch {
+      margin-top: 20px;
+      padding: 16px;
+      background: #f8f0ff;
+      border-left: 3px solid #7b2ff7;
+      border-radius: 8px;
+      font-size: 14px;
+      color: #4a1a8a;
+      font-weight: 500;
+    }
+
+    /* SECTION */
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 80px 28px;
+    }
+    @media (max-width: 600px) { section { padding: 50px 20px; } }
+
+    .section-label {
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: #888;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 16px;
+      max-width: 600px;
+    }
+    .section-sub {
+      font-size: 16px;
+      color: #666;
+      max-width: 520px;
+      margin-bottom: 40px;
+    }
+
+    /* HOW IT WORKS */
+    .steps {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 24px;
+    }
+    @media (max-width: 768px) { .steps { grid-template-columns: 1fr; } }
+    .step-card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 1px 8px rgba(0,0,0,0.03);
+      border: 1px solid #eee;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      position: relative;
+    }
+    .step-card:hover {
+      border-color: #7b2ff7;
+      box-shadow: 0 4px 24px rgba(123,47,247,0.08);
+    }
+    .step-number {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 42px;
+      line-height: 1;
+      background: linear-gradient(135deg, #7b2ff7, #00d4ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 12px;
+    }
+    .step-card h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .step-card p {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.6;
+    }
+
+    /* 30-DAY OUTCOMES */
+    .outcomes-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 600px) { .outcomes-grid { grid-template-columns: 1fr; } }
+    .outcome {
+      background: #fff;
+      border: 1px solid #eee;
+      border-radius: 12px;
+      padding: 20px 24px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .outcome-icon {
+      font-size: 20px;
+      min-width: 32px;
+    }
+    .outcome h4 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: #1a1a2e;
+    }
+    .outcome p {
+      font-size: 13px;
+      color: #666;
+    }
+
+    /* DECISIONS WE HELP YOU MAKE */
+    .decision-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 600px) { .decision-cards { grid-template-columns: 1fr; } }
+    .decision-card {
+      background: #fff;
+      border: 1px solid #eee;
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .decision-card h4 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #1a1a2e;
+    }
+    .decision-card p {
+      font-size: 13px;
+      color: #666;
+    }
+
+    /* SOCIAL PROOF */
+    .proof {
+      background: #1a1a2e;
+      color: #fff;
+      border-radius: 16px;
+      padding: 40px;
+    }
+    .proof h2 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 28px;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+    .proof-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 768px) { .proof-grid { grid-template-columns: 1fr; } }
+    .proof-card {
+      background: rgba(255,255,255,0.06);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .proof-stat {
+      font-family: 'Outfit', sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: #7bffb0;
+      margin-bottom: 6px;
+    }
+    .proof-label {
+      font-size: 13px;
+      color: rgba(255,255,255,0.6);
+    }
+
+    /* TEAM */
+    .team-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 24px;
+    }
+    @media (max-width: 768px) { .team-grid { grid-template-columns: 1fr; } }
+
+    .team-card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 28px;
+      border: 1px solid #eee;
+    }
+    .team-card .avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #7b2ff7, #00d4ff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: #fff;
+      font-size: 20px;
+      margin-bottom: 16px;
+    }
+    .team-card h4 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+    .team-card .role {
+      font-size: 12px;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+    .team-card p {
+      font-size: 13px;
+      color: #666;
+      line-height: 1.6;
+    }
+
+    /* CTA SECTION */
+    .cta-section {
+      text-align: center;
+      padding: 80px 28px;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .cta-section h2 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 36px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .cta-section p {
+      font-size: 16px;
+      color: #666;
+      margin-bottom: 32px;
+    }
+    .cta-btn-large {
+      display: inline-block;
+      background: #1a1a2e;
+      color: #fff;
+      text-decoration: none;
+      padding: 16px 36px;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 8px;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .cta-btn-large:hover {
+      background: #333366;
+      transform: translateY(-1px);
+    }
+    .cta-small {
+      font-size: 13px;
+      color: #888;
+      margin-top: 12px;
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 40px 28px;
+      border-top: 1px solid #eee;
+      font-size: 13px;
+      color: #888;
+    }
+
+    /* DECORATIVE */
+    .gradient-text {
+      background: linear-gradient(135deg, #7b2ff7, #00d4ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* FORM */
+    .form-block {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .form-group {
+      display: flex;
+      gap: 12px;
+    }
+    @media (max-width: 500px) { .form-group { flex-direction: column; } }
+    .form-block input {
+      flex: 1;
+      padding: 14px 18px;
+      font-size: 15px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      outline: none;
+      font-family: 'Inter', sans-serif;
+      transition: border-color 0.2s;
+    }
+    .form-block input:focus { border-color: #7b2ff7; }
+    .form-block button {
+      background: #1a1a2e;
+      color: #fff;
+      border: none;
+      padding: 14px 24px;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+    .form-block button:hover { background: #333366; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo">FutureReady</div>
+    <div class="nav-links">
+      <a href="#approach">Approach</a>
+      <a href="#outcomes">Results</a>
+      <a href="#team">Team</a>
+      <a href="#cta" class="nav-cta">Get Started</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="top">
+  <div class="hero-grid">
+    <div>
+      <div class="hero-badge">Strategic Advisory for Leadership Teams</div>
+      <h1>You have data, initiatives, and capable teams.<br><span class="gradient-text">So why does execution keep drifting?</span></h1>
+      <p class="hero-sub">FutureReady helps leadership teams turn weak market signals into clear, testable decisions — and align execution before uncertainty becomes costly.</p>
+      <a href="#cta" class="hero-cta">Book a Free Strategy Diagnosis →</a>
+      <a href="#approach" class="hero-secondary">How it works →</a>
+    </div>
+    <div class="pain-stack">
+      <h3>Sound familiar?</h3>
+      <div class="pain-item">
+        <div class="pain-icon">🔄</div>
+        <div class="pain-text"><strong>Priorities keep shifting</strong> — every quarter brings a new "this is what matters now."</div>
+      </div>
+      <div class="pain-item">
+        <div class="pain-icon">🕒</div>
+        <div class="pain-text"><strong>Decisions get revisited</strong> — the same strategy debates resurface month after month.</div>
+      </div>
+      <div class="pain-item">
+        <div class="pain-icon">🌊</div>
+        <div class="pain-text"><strong>Execution drifts</strong> — your teams work hard but in slightly different directions.</div>
+      </div>
+      <div class="pain-item">
+        <div class="pain-icon">📡</div>
+        <div class="pain-text"><strong>Market signals are noise</strong> — you can't tell which signal matters until it's too late.</div>
+      </div>
+      <div class="pain-punch">
+        The issue isn't effort. It's that the decisions behind your strategy are unclear, untested, or misaligned.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- APPROACH -->
+<section id="approach">
+  <div class="section-label">Approach</div>
+  <h2 class="section-title">You don't have a strategy problem.<br>You have a <span class="gradient-text">decision problem.</span></h2>
+  <p class="section-sub">More data won't fix unclear decisions. We identify the 3-5 choices that determine your growth — and align your organization around them.</p>
+
+  <div class="steps">
+    <div class="step-card">
+      <div class="step-number">01</div>
+      <h3>What's Actually Changing</h3>
+      <p>We identify the market, customer, and competitive signals that matter — separating genuine inflection points from background noise.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-number">02</div>
+      <h3>What Matters Now</h3>
+      <p>We translate those signals into a small set of critical decisions. Not a 50-item priority list. The 3&ndash;5 choices that actually move the needle.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-number">03</div>
+      <h3>How to Act Without Drift</h3>
+      <p>We align execution, define early warning triggers, and build adaptive mechanisms so your organization stays on course even as conditions change.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 30-DAY OUTCOMES -->
+<section id="outcomes">
+  <div class="section-label">What Changes in 30 Days</div>
+  <h2 class="section-title">From uncertainty to <span class="gradient-text">actionable clarity.</span></h2>
+  <p class="section-sub">You won't get a 200-page deck. You'll leave with a decision framework your team can execute on Monday morning.</p>
+
+  <div class="outcomes-grid">
+    <div class="outcome">
+      <div class="outcome-icon">🎯</div>
+      <div>
+        <h4>3–5 Priority Decisions</h4>
+        <p>A clear set of decisions that determine your next 6–12 months. No more rotating priorities.</p>
+      </div>
+    </div>
+    <div class="outcome">
+      <div class="outcome-icon">📋</div>
+      <div>
+        <h4>Explicit Assumptions &amp; Risks</h4>
+        <p>Every decision comes with its assumptions written down, so you know what would prove you wrong.</p>
+      </div>
+    </div>
+    <div class="outcome">
+      <div class="outcome-icon">🔔</div>
+      <div>
+        <h4>Early Warning Signals</h4>
+        <p>Defined triggers that tell you when to adapt — before the cost of inaction compounds.</p>
+      </div>
+    </div>
+    <div class="outcome">
+      <div class="outcome-icon">⚡</div>
+      <div>
+        <h4>Pre-Aligned Triggers for Change</h4>
+        <p>Your team knows in advance what conditions trigger a pivot. No more "we should have seen this coming."</p>
+      </div>
+    </div>
+    <div class="outcome">
+      <div class="outcome-icon">👤</div>
+      <div>
+        <h4>Clear Ownership &amp; Accountability</h4>
+        <p>Every decision has an owner. Every initiative has a decision-maker. No more diffusion of responsibility.</p>
+      </div>
+    </div>
+    <div class="outcome">
+      <div class="outcome-icon">🚀</div>
+      <div>
+        <h4>Execution Aligned to What Matters</h4>
+        <p>Your team stops working on initiatives that don't serve the critical few decisions. Velocity increases naturally.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DECISIONS -->
+<section>
+  <div class="section-label">The Decisions We Help You Make</div>
+  <h2 class="section-title">Where to play. How to win. <span class="gradient-text">When to change course.</span></h2>
+
+  <div class="decision-cards">
+    <div class="decision-card">
+      <h4>🛒 Market &amp; Go-to-Market</h4>
+      <p>Which segments to enter, which to exit, and how to position against emerging competitors.</p>
+    </div>
+    <div class="decision-card">
+      <h4>📦 Product &amp; Portfolio</h4>
+      <p>What to build, what to sunset, and where adjacent opportunities actually exist.</p>
+    </div>
+    <div class="decision-card">
+      <h4>💰 Capital &amp; Resource Allocation</h4>
+      <p>Where to invest, where to cut, and how to sequence bets across a 12–24 month horizon.</p>
+    </div>
+    <div class="decision-card">
+      <h4>👥 Talent &amp; Organization</h4>
+      <p>When to hire, when to restructure, and how to align team incentives with strategic priorities.</p>
+    </div>
+    <div class="decision-card">
+      <h4>⚠️ Risk &amp; Contingency</h4>
+      <p>Which uncertainties to hedge, which to monitor, and which triggers demand immediate action.</p>
+    </div>
+    <div class="decision-card">
+      <h4>📊 Competitive Positioning</h4>
+      <p>How to respond to competitive moves, when to stay the course, and when to disrupt the game entirely.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF -->
+<section>
+  <div class="proof">
+    <h2>Results clients have achieved</h2>
+    <div class="proof-grid">
+      <div class="proof-card">
+        <div class="proof-stat">60%</div>
+        <div class="proof-label">Faster decision cycle time (SaaS, $200M ARR)</div>
+      </div>
+      <div class="proof-card">
+        <div class="proof-stat">40%</div>
+        <div class="proof-label">Reduction in strategy drift within one quarter (B2B services, 800 employees)</div>
+      </div>
+      <div class="proof-card">
+        <div class="proof-stat">3x</div>
+        <div class="proof-label">Increase in cross-functional alignment score (Enterprise tech, 4 divisions)</div>
+      </div>
+    </div>
+    <p style="font-size:13px;color:rgba(255,255,255,0.4);margin-top:16px;">Results based on client-reported outcomes. Your results may vary.</p>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="section-label">Our Team</div>
+  <h2 class="section-title">Experience you can <span class="gradient-text">trust.</span></h2>
+  <p class="section-sub">Our partners bring decades of experience across strategy, market intelligence, and execution. We've sat where you sit.</p>
+
+  <div class="team-grid">
+    <div class="team-card">
+      <div class="avatar">JD</div>
+      <h4>John Doe</h4>
+      <div class="role">Managing Partner</div>
+      <p>Former Chief Strategy Officer at a Fortune 500. Deep experience aligning strategy, product, and capital allocation across complex, multi-product organizations.</p>
+    </div>
+    <div class="team-card">
+      <div class="avatar">JS</div>
+      <h4>Jane Smith</h4>
+      <div class="role">Partner, Market Intelligence</div>
+      <p>Proven track record translating market signals and competitive moves into actionable decisions. Built intelligence functions at two $10B+ companies.</p>
+    </div>
+    <div class="team-card">
+      <div class="avatar">MC</div>
+      <h4>Michael Chen</h4>
+      <div class="role">Partner, Execution &amp; Ops</div>
+      <p>Expertise in building and scaling go-to-market and execution disciplines that prevent strategy drift. Former COO at a high-growth B2B SaaS company.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta" class="cta-section">
+  <h2>Start with your <span class="gradient-text">most important decision.</span></h2>
+  <p>Every engagement begins by identifying the decisions that matter most and the uncertainty behind them. Book a free 30-minute strategy diagnosis.</p>
+
+  <div class="form-block">
+    <form id="signup-form">
+      <div class="form-group">
+        <input type="text" name="name" placeholder="Your name" required>
+        <input type="email" name="email" placeholder="your@company.com" required>
+        <button type="submit">Get Started →</button>
+      </div>
+    </form>
+    <p id="form-status" style="font-size:13px;color:#888;margin-top:12px;"></p>
+  </div>
+  <p class="cta-small">No commitment. No sales pitch. Just a focused conversation about the one decision costing you the most right now.</p>
+</section>
+
+<footer>
+  <p>© 2026 FutureReady. All rights reserved.</p>
+  <p style="margin-top:4px;">Strategic advisory for leadership teams navigating uncertainty.</p>
+</footer>
+
+<script>
+  document.getElementById('signup-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const status = document.getElementById('form-status');
+    const name = e.target.querySelector('[name="name"]').value;
+    const email = e.target.querySelector('[name="email"]').value;
+
+    status.textContent = 'Sending...';
+    try {
+      const res = await fetch('/api/signup', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email })
+      });
+      const data = await res.json();
+      if (data.success) {
+        status.textContent = '✅ Check your inbox — we sent you a strategy preview.';
+        e.target.reset();
+      } else {
+        status.textContent = '❌ Something went wrong. Please try again.';
+      }
+    } catch {
+      status.textContent = '❌ Could not connect. Try again later.';
+    }
+  });
+</script>
+
+</body>
+</html>
